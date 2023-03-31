@@ -15,15 +15,17 @@ body{
     font-family: 'Montserrat', sans-serif;
     height: 100%;
     background-color: $color1;
-    // width: 100%;
+    font-size: 1rem;
+    font-weight: 400;
+    line-break: 1.5;
 }
 
 .tcsheader{
     width: 100%;
     top: 0;
     left: 0;
-    background-color: $color1;
     z-index: 1000;
+    background-color: $color1;
 }
 
 .fixed{
@@ -31,14 +33,16 @@ body{
 }
 
 .navbar{
+    background-color: $color1;
     max-width: 1280px;
     height: 72px;
-    padding: 0 20px;
+    padding: 0.5rem 1rem;
+    padding-bottom: 0;
     display: flex;
     align-items: center;
     margin: 0 auto;
     &__logo{
-        margin-right: 20px;
+        margin-right: 1rem;
     }
     &__content{
         display: flex;
@@ -113,7 +117,7 @@ body{
         position: fixed;
         top: 70px;
         left: 0;
-        border-bottom: 1px solid $color4;
+        // border-bottom: 1px solid $color4;
         height: 0;
         overflow: hidden;
         transition: height 0.2s ease;
@@ -204,7 +208,7 @@ body{
             border-radius: 50px;
             font-weight: 500;
             font-size: 17px;
-            padding:20px 30px;
+            padding:15px 30px;
             max-width: 300px;
             margin-top: 50px;
         }
@@ -494,9 +498,19 @@ body{
 }
 
 .autoheight{
-    height: 100%;
+    height: auto;
+    animation: down 0.3s ease alternate;
+    transform-origin: top;
 }
 
+@keyframes down {
+    from{
+        transform: scaleY(0);
+    }
+    to{
+        transform: scaleY(1);
+    }
+}
 
 
 @media (max-width: 599px){
@@ -755,6 +769,13 @@ body{
             }
         }
     }
+    .tags{  
+        // padding: 10px;
+        &__list{
+            justify-content: start;
+            overflow: auto;
+        }
+    }
 }
 
 @media(max-width:599px){
@@ -843,6 +864,9 @@ body{
             font-size: 20px;
             line-height: 1.5;
         }
+    }
+    &__item:hover{
+        background-color: rgba($color3, 0.1);
     }
 }
 

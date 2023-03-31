@@ -9,17 +9,10 @@ const tabMenuIcon = document.querySelectorAll(".tabmenu__title--icon");
 const subcontainerItems = document.querySelectorAll(".accordion-items");
 const accordion = document.querySelectorAll(".tabmenu__accordion");
 const accordionIcon = document.querySelectorAll(".accordion-icon");
-const suggestions = document.querySelector('.suggestions');
-const tags = document.querySelectorAll(".tags__item");
-const search = document.querySelectorAll(".navbar__search--icon");
-const searchContainer = document.querySelector(".search__container");
-const closebtn = document.querySelector(".search__container--icon");
-const searchinput = document.querySelector(".search__container--text");
-const header = document.querySelector(".tcsheader");
 let selected = 0,
   opened = 0,
   display = 0;
-
+isSecureContext
 menu.forEach((item, index) => {
   item.addEventListener("mouseover", () => {
     menu[selected].classList.remove("back");
@@ -31,7 +24,6 @@ menu.forEach((item, index) => {
     selected = index;
   });
 });
-
 
 tabmenuItems.forEach((item, index) => {
   item.addEventListener("click", () => {
@@ -73,14 +65,14 @@ hamburger.addEventListener("click", () => {
 // console.log(e.target);
 // })
 
-search.forEach(item => {
-    item.addEventListener("click", () => {
-        searchContainer.classList.add("translate");
-        header.classList.remove("fixed");
-        searchinput.focus();
-        searchinput.value = "";
-    })
-})
+// search.forEach(item => {
+//     item.addEventListener("click", () => {
+//         searchContainer.classList.add("translate");
+//         header.classList.remove("fixed");
+//         searchinput.focus();
+//         searchinput.value = "";
+//     })
+// })
 
 //   addEventListener("click", () => {
 //     console.log("kyu nhi chal rha");
@@ -89,11 +81,11 @@ search.forEach(item => {
     
 //   });
   
-  closebtn.addEventListener("click", () => {
-    searchContainer.classList.remove("translate");
-    header.classList.add("fixed");
-    suggestions.classList.remove('block');
-  });
+  // closebtn.addEventListener("click", () => {
+  //   searchContainer.classList.remove("translate");
+  //   header.classList.add("fixed");
+  //   suggestions.classList.remove('block');
+  // });
 
 const rawTemplate = document.querySelector("#template").innerHTML;
 const compiledTemplate = Handlebars.compile(rawTemplate);
@@ -104,16 +96,16 @@ let data;
 let end = 3;
 let newdataArray = [];
 
-function generatecards(res) {
-    if(res.data.length==0){
-        const element = {
-            "title": "No Result Found...Ye acha bat nahi hai!!!",
-        }
-        res.data.push(element);
-    }
-    const generatedHTML = compiledTemplate(res);
-    cardList.innerHTML = generatedHTML;
-}
+// function generatecards(res) {
+//     if(res.data.length==0){
+//         const element = {
+//             "title": "No Result Found...Ye acha bat nahi hai!!!",
+//         }
+//         res.data.push(element);
+//     }
+//     const generatedHTML = compiledTemplate(res);
+//     cardList.innerHTML = generatedHTML;
+// }
   
 fetch("data.json")
   .then((response) => response.json())
@@ -191,11 +183,15 @@ fetch("data.json")
              }
               titleArray=[];
               newdataArray.forEach(item => {
-                  if(item.title.toLowerCase().indexOf(e.target.value.toLowerCase())>-1){
+                  const tempArray  = item.title.split(" ");
+                  tempArray.some(word => {
+                    if(word.toLowerCase().indexOf(e.target.value.toLowerCase())==0){
                       titleArray.push(item.title);
-                      
-                  }
+                      return true;
+                    }
+                  })
               })
+              // cons
               suggestionsList.innerHTML = '';
               if(titleArray.length == 0){
                 const li = `<li class="suggestions__item"><p class="suggestions__item--text">No Result Found!</p></li>`;
@@ -225,11 +221,3 @@ fetch("data.json")
       });
 
     });
-
-
-//tabfocus pe enter
-//Arrowdown key se 
-//lazy loading
-//tags
-
-
